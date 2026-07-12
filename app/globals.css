@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+/*
+ * Soopien marketing site — design tokens mirror packages/shared/src/tokens
+ * (colors.ts / typography.ts / layout.ts), the Claude Design source of truth:
+ * warm parchment base, single terracotta accent (#B4431F), gold for streaks.
+ * Values are duplicated here (not imported) because @theme is CSS-static; keep
+ * them in sync with the shared package when the palette changes.
+ */
+
+:root {
+  /* light theme (lightColors) */
+  --bg: #f4f3ef;
+  --bg-elev: #f7f6f2;
+  --surface: #ffffff;
+  --fill: #f1efe9;
+  --text: #1a1916;
+  --text2: #5c594f;
+  --text3: #78756e;
+  --muted: #a8a49b;
+  --border: #e8e6df;
+  --divider: #f0eee8;
+
+  /* brand — theme-independent */
+  --terracotta: #b4431f;
+  --terracotta-deep: #7a2e2e;
+  --gold: #e8b84b;
+  --green: #294c3e;
+  --green-bright: #2e7d52;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* dark theme (darkColors) */
+    --bg: #15140f;
+    --bg-elev: #1e1c16;
+    --surface: #221f18;
+    --fill: #2c2920;
+    --text: #f1efe9;
+    --text2: #c9c4b8;
+    --text3: #9c988d;
+    --muted: #7e7a6f;
+    --border: #332f26;
+    --divider: #2a2820;
+  }
+}
+
+/* explicit theme override wins over the media query in both directions */
+:root[data-theme='light'] {
+  --bg: #f4f3ef;
+  --bg-elev: #f7f6f2;
+  --surface: #ffffff;
+  --fill: #f1efe9;
+  --text: #1a1916;
+  --text2: #5c594f;
+  --text3: #78756e;
+  --muted: #a8a49b;
+  --border: #e8e6df;
+  --divider: #f0eee8;
+}
+:root[data-theme='dark'] {
+  --bg: #15140f;
+  --bg-elev: #1e1c16;
+  --surface: #221f18;
+  --fill: #2c2920;
+  --text: #f1efe9;
+  --text2: #c9c4b8;
+  --text3: #9c988d;
+  --muted: #7e7a6f;
+  --border: #332f26;
+  --divider: #2a2820;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-surface: var(--surface);
+  --color-fill: var(--fill);
+  --color-text: var(--text);
+  --color-text2: var(--text2);
+  --color-text3: var(--text3);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-divider: var(--divider);
+
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-gold: var(--gold);
+  --color-green: var(--green);
+  --color-green-bright: var(--green-bright);
+
+  /* font families — wired to next/font CSS variables set in layout.tsx */
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-body: var(--font-hanken), system-ui, sans-serif;
+
+  /* radii (layout.ts) */
+  --radius-card: 16px;
+  --radius-cta: 15px;
+  --radius-hero: 18px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--terracotta) 22%, transparent);
+}
+
+/* long-form legal / policy content */
+.legal-prose a {
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal-prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.legal-prose ul ul {
+  margin-top: 0.4rem;
+}
+.legal-prose h3 {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
