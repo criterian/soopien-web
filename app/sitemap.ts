@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/lib/site';
 
-const routes = ['', '/support', '/contact', '/privacy', '/terms'];
+const routes = ['', '/support', '/contact', '/privacy', '/terms', '/delete-account'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Date.* is unavailable at build in this env; omit lastModified rather than
