@@ -81,8 +81,8 @@ export default function DeleteAccountPage() {
         </div>
         <p className="text-sm leading-relaxed text-text2">
           Send a deletion request to{' '}
-          <a href={`mailto:${site.privacyEmail}?subject=Account%20deletion%20request`} className="font-medium text-terracotta hover:underline">
-            {site.privacyEmail}
+          <a href={`mailto:${site.supportEmail}?subject=Account%20deletion%20request`} className="font-medium text-terracotta hover:underline">
+            {site.supportEmail}
           </a>{' '}
           from the email address on your account. We will verify the request and delete your account
           within <strong className="text-text">30 days</strong>.
