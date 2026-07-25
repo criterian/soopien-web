@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { site } from '@/lib/site';
 import { StoreBadges } from '@/components/StoreBadges';
 
@@ -40,6 +41,15 @@ const stats = [
   { value: 'Streaks', label: 'Turn a habit into a ritual' },
 ] as const;
 
+const screens = [
+  { src: '/screens/film.png', label: 'Films & ratings' },
+  { src: '/screens/clip.png', label: 'Capture clips' },
+  { src: '/screens/clips.png', label: 'Your clips' },
+  { src: '/screens/films.png', label: 'DVD shelf' },
+  { src: '/screens/series.png', label: 'Track series' },
+  { src: '/screens/clubs.png', label: 'Book clubs' },
+] as const;
+
 export default function HomePage() {
   return (
     <>
@@ -70,11 +80,11 @@ export default function HomePage() {
             <p className="text-sm text-text3">Free to start. iOS &amp; Android.</p>
           </div>
 
-          {/* Hero screenshot frames — drop real screens into public/screens/ */}
+          {/* Hero screenshots */}
           <div className="mt-16 flex items-end justify-center gap-4 md:gap-6">
-            <PhoneFrame className="hidden w-44 -rotate-6 sm:block" label="Library" />
-            <PhoneFrame className="z-10 w-52 md:w-60" label="Reading now" tall />
-            <PhoneFrame className="hidden w-44 rotate-6 sm:block" label="Feed" />
+            <PhoneFrame src="/screens/discover.png" label="Discover" className="hidden w-44 -rotate-6 sm:block" priority />
+            <PhoneFrame src="/screens/library.png" label="Your library" className="z-10 w-52 md:w-60" priority />
+            <PhoneFrame src="/screens/feed.png" label="Feed" className="hidden w-44 rotate-6 sm:block" priority />
           </div>
         </div>
       </section>
@@ -129,15 +139,14 @@ export default function HomePage() {
               Warm, calm, and unmistakably yours. Here is a look inside {site.name}.
             </p>
           </div>
-          <div className="mt-14 grid grid-cols-2 gap-5 md:grid-cols-4">
-            {['Discover', 'Clips', 'Streak', 'Profile'].map((label) => (
-              <PhoneFrame key={label} label={label} className="w-full" />
+          <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3">
+            {screens.map((s) => (
+              <figure key={s.src} className="flex flex-col items-center">
+                <PhoneFrame src={s.src} label={s.label} className="w-full max-w-[240px]" />
+                <figcaption className="mt-3 text-sm font-medium text-text2">{s.label}</figcaption>
+              </figure>
             ))}
           </div>
-          <p className="mt-8 text-xs text-text3">
-            {/* Replace these placeholder frames with real screenshots in public/screens/. */}
-            Real screenshots coming soon.
-          </p>
         </div>
       </section>
 
@@ -165,16 +174,31 @@ export default function HomePage() {
   );
 }
 
-/** A minimal phone mockup frame — placeholder until real screenshots land. */
-function PhoneFrame({ label, className = '', tall = false }: { label: string; className?: string; tall?: boolean }) {
+/** A phone frame rendering an app screenshot. Aspect matches the source PNGs (1320×2868). */
+function PhoneFrame({
+  src,
+  label,
+  className = '',
+  priority = false,
+}: {
+  src: string;
+  label: string;
+  className?: string;
+  priority?: boolean;
+}) {
   return (
     <div
-      className={`overflow-hidden rounded-[26px] border border-border bg-bg shadow-[0_8px_40px_rgba(0,0,0,0.10)] ${className}`}
-      style={{ aspectRatio: tall ? '9 / 19' : '9 / 18' }}
+      className={`relative overflow-hidden rounded-[26px] border border-border bg-bg shadow-[0_8px_40px_rgba(0,0,0,0.10)] ${className}`}
+      style={{ aspectRatio: '1320 / 2868' }}
     >
-      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-b from-fill to-bg-elev p-4">
-        <span className="text-xs font-semibold uppercase tracking-widest text-muted">{label}</span>
-      </div>
+      <Image
+        src={src}
+        alt={`${site.name} — ${label}`}
+        fill
+        priority={priority}
+        sizes="(max-width: 768px) 45vw, 260px"
+        className="object-cover"
+      />
     </div>
   );
 }
